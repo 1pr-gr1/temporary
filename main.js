@@ -19,7 +19,10 @@ let squareCenter = squareBounds.getCenter();
 let mapViewportBounds = squareBounds.pad(0.05);
 const mapSelectionBounds = L.latLngBounds([-85.05112878, -180], [85.05112878, 180]);
 let mapFitZoom = 16;
-const dataUrl = "/api/data";
+const isPublishedSite = window.location.hostname === "1pr-gr1.github.io" &&
+    (window.location.pathname === "/temporary" || window.location.pathname.startsWith("/temporary/"));
+const editorEnabled = !isPublishedSite;
+const dataUrl = isPublishedSite ? "places.json" : "/api/data";
 let places = [];
 const markerRecords = [];
 let activePlaceId = null;
@@ -73,6 +76,8 @@ const customPlaceList = document.getElementById("custom-place-list");
 const boundsForm = document.getElementById("bounds-form");
 const boundsStatus = document.getElementById("bounds-status");
 const zoomRangeStatus = document.getElementById("zoom-range-status");
+
+editorDialog.hidden = !editorEnabled;
 
 function setEditorStatus(message, isError) {
     editorStatus.textContent = message;
@@ -773,6 +778,9 @@ function cancelPickingLocation() {
 }
 
 function openEditor() {
+    if (!editorEnabled) {
+        return;
+    }
     if (mapPage.hidden) {
         window.location.hash = "#map";
         setPage("map");
@@ -939,7 +947,7 @@ document.addEventListener("keydown", function (event) {
         return;
     }
 
-    if ((event.ctrlKey || event.metaKey) && event.shiftKey && event.key.toLowerCase() === "e") {
+    if (editorEnabled && (event.ctrlKey || event.metaKey) && event.shiftKey && event.key.toLowerCase() === "e") {
         event.preventDefault();
         if (!editorDialog.open) {
             openEditor();
