@@ -19,7 +19,10 @@ let squareCenter = squareBounds.getCenter();
 let mapViewportBounds = squareBounds.pad(0.05);
 const mapSelectionBounds = L.latLngBounds([-85.05112878, -180], [85.05112878, 180]);
 let mapFitZoom = 16;
-const dataUrl = "/api/data";
+const dataUrl = new URL("api/data", document.baseURI);
+const placesUrl = new URL("places.json", document.baseURI);
+const staticDataKey = "maidan-map-app-data";
+let isStaticHosting = false;
 let places = [];
 const markerRecords = [];
 let activePlaceId = null;
@@ -220,11 +223,28 @@ function createAppData(nextPlaces, nextBounds) {
 
 async function loadAppData() {
     const response = await fetch(dataUrl, { cache: "no-store" });
-    if (!response.ok) {
+    let savedData;
+
+    if (response.status === 404) {
+        isStaticHosting = true;
+        const localData = localStorage.getItem(staticDataKey);
+        if (localData) {
+            savedData = JSON.parse(localData);
+        } else {
+            const placesResponse = await fetch(placesUrl, { cache: "no-store" });
+            if (!placesResponse.ok) {
+                throw new Error("Не вдалося завантажити places.json: HTTP " + placesResponse.status + ".");
+            }
+            savedData = await placesResponse.json();
+        }
+        document.getElementById("static-hosting-note").hidden = false;
+        document.getElementById("download-app-data").hidden = false;
+    } else if (!response.ok) {
         throw new Error("Сервер повернув HTTP " + response.status + " для places.json.");
+    } else {
+        savedData = await response.json();
     }
 
-    const savedData = await response.json();
     if (!isValidAppData(savedData)) {
         throw new Error("У places.json неправильний формат даних.");
     }
@@ -494,6 +514,11 @@ function renderPlacesList() {
 }
 
 async function saveAppData(nextData) {
+    if (isStaticHosting) {
+        localStorage.setItem(staticDataKey, JSON.stringify(nextData));
+        return;
+    }
+
     const response = await fetch(dataUrl, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
@@ -517,9 +542,9 @@ async function savePlaces(nextPlaces) {
         await saveAppData(createAppData(nextPlaces, mapBounds));
         return true;
     } catch (error) {
-        console.error("Could not save places.json through the local server.", error);
+        console.error("Could not save places data.", error);
         const message = error instanceof Error ? error.message : String(error);
-        setEditorStatus("Не вдалося записати places.json: " + message, true);
+        setEditorStatus("Не вдалося зберегти зміни: " + message, true);
         return false;
     }
 }
@@ -594,7 +619,10 @@ async function deletePlace(placeId) {
         resetEditor();
     }
     renderPlacesList();
-    setEditorStatus("Точку видалено з places.json.", false);
+    setEditorStatus(
+        isStaticHosting ? "Точку видалено в цьому браузері." : "Точку видалено з places.json.",
+        false
+    );
 }
 
 async function saveMapBounds(event) {
@@ -637,7 +665,10 @@ async function saveMapBounds(event) {
         applyMapBounds(nextBounds, true);
         populateBoundsForm();
         clearBoundsPreview();
-        setBoundsStatus("Межі збережено в places.json.", false);
+        setBoundsStatus(
+            isStaticHosting ? "Межі збережено в цьому браузері." : "Межі збережено в places.json.",
+            false
+        );
     } catch (error) {
         console.error("Could not save map bounds.", error);
         setBoundsStatus(error instanceof Error ? error.message : String(error), true);
@@ -837,6 +868,17 @@ document.getElementById("bounds-reset").addEventListener("click", function () {
     clearBoundsPreview();
     setBoundsStatus("", false);
 });
+document.getElementById("download-app-data").addEventListener("click", function () {
+    const data = JSON.stringify(createAppData(places, mapBounds), null, 2) + "\n";
+    const downloadUrl = URL.createObjectURL(new Blob([data], { type: "application/json" }));
+    const link = document.createElement("a");
+    link.href = downloadUrl;
+    link.download = "places.json";
+    link.click();
+    window.setTimeout(function () {
+        URL.revokeObjectURL(downloadUrl);
+    }, 1000);
+});
 boundsForm.addEventListener("submit", saveMapBounds);
 document.getElementById("editor-marker-active-mode").addEventListener("change", function () {
     document.getElementById("editor-marker-active-color-field").hidden = this.value === "invert";
@@ -898,7 +940,11 @@ editorForm.addEventListener("submit", async function (event) {
     }
     renderPlacesList();
     resetEditor();
-    setEditorStatus(existingPlace ? "Зміни збережено в places.json." : "Точку додано до places.json.", false);
+    const action = existingPlace ? "Зміни збережено" : "Точку додано";
+    setEditorStatus(
+        isStaticHosting ? action + " у цьому браузері." : action + " до places.json.",
+        false
+    );
 });
 
 customPlaceList.addEventListener("click", function (event) {

@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#f6f7f8">
     <title>Історія Майдану Конституції — Харків</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-    <link rel="stylesheet" href="style.css?v=20261212">
+    <link rel="stylesheet" href="style.css?v=20261213">
 </head>
 <body>
     <header class="top-bar noselect"  id="top-bar">
@@ -146,6 +146,8 @@
             </div>
             <p class="editor-status" id="editor-status" role="status" aria-live="polite"></p>
             <button class="editor-submit" id="editor-submit" type="submit">Додати точку</button>
+            <p class="hosting-note" id="static-hosting-note" hidden>На GitHub Pages зміни зберігаються лише в цьому браузері. Щоб опублікувати їх для всіх, завантажте places.json і замініть ним файл у репозиторії.</p>
+            <button class="editor-secondary-button" id="download-app-data" type="button" hidden>Завантажити places.json</button>
         </form>
         <details class="settings-disclosure bounds-settings" id="bounds-settings">
             <summary>Межі мапи</summary>
@@ -191,6 +193,6 @@
     </div>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="main.js?v=20261212-6"></script>
+    <script src="main.js?v=20261213-7"></script>
 </body>
 </html>
