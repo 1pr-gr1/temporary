@@ -1,0 +1,129 @@
+{
+  "places": [
+    {
+      "id": "place-mx6ijknv-f8z5d8",
+      "number": "01",
+      "title": "Земельний банк",
+      "category": "банк",
+      "markerColor": "#c44040",
+      "activeMode": "invert",
+      "activeColor": "#000000",
+      "activeScale": 1.17,
+      "location": "м. Харків, майдан Конституції, 28",
+      "description": "test",
+      "image": "pics/земельний_банк.png",
+      "coordinates": [
+        49.99235,
+        36.23235
+      ]
+    },
+    {
+      "id": "place-mx6imfm7-ddlbf3",
+      "number": "02",
+      "title": "Азовсько-Донський комерційний банк",
+      "category": "банк",
+      "location": "м. Харків, майдан Конституції, 18",
+      "description": "test",
+      "image": "pics/азовсько_донський_банк.png",
+      "coordinates": [
+        49.99075,
+        36.2312
+      ],
+      "markerColor": "#c44040",
+      "activeMode": "custom",
+      "activeColor": "#000000",
+      "activeScale": 1.17
+    },
+    {
+      "id": "place-mx6ircd3-4dupg9",
+      "number": "03",
+      "title": "Харківська торгова біржа",
+      "category": "торгова біржа",
+      "location": "м. Харків, майдан Конституції, 13",
+      "description": "test",
+      "image": "pics/торгова_біржа.jpg",
+      "coordinates": [
+        49.99136,
+        36.2317
+      ],
+      "markerColor": "#c44040",
+      "activeMode": "custom",
+      "activeColor": "#000000",
+      "activeScale": 1.17
+    },
+    {
+      "id": "place-mx6iu7bk-6nc0w2",
+      "number": "04",
+      "title": "Миколаївський собор",
+      "category": "собор",
+      "markerColor": "#c44040",
+      "activeMode": "custom",
+      "activeColor": "#000000",
+      "activeScale": 1.17,
+      "location": "м. Харків, майдан Конституції (втрачена споруда)",
+      "description": "test",
+      "image": "pics/миколаївський_собор.png",
+      "coordinates": [
+        49.99111,
+        36.23333
+      ]
+    },
+    {
+      "id": "place-mx6ixemk-mh9mos",
+      "number": "05",
+      "title": "Готель \"Метрополь\"",
+      "category": "готель",
+      "location": "м. Харків, майдан Конституції, 26 (втрачена споруда)",
+      "description": "test",
+      "image": "pics/готель_метрополь.jpg",
+      "coordinates": [
+        49.992369,
+        36.23111
+      ],
+      "markerColor": "#c44040",
+      "activeMode": "custom",
+      "activeColor": "#000000",
+      "activeScale": 1.17
+    },
+    {
+      "id": "place-mx6izzq3-ow561o",
+      "number": "06",
+      "title": "Будинок Дворянських зібрань",
+      "category": "будинок",
+      "location": "м. Харків, майдан Конституції (втрачена споруда)",
+      "description": "test",
+      "image": "pics/будинок_дворянських_зібрань.jpg",
+      "coordinates": [
+        49.992222,
+        36.231111
+      ],
+      "markerColor": "#c44040",
+      "activeMode": "custom",
+      "activeColor": "#000000",
+      "activeScale": 1.17
+    },
+    {
+      "id": "place-mx6j2fwf-w7fcuj",
+      "number": "07",
+      "title": "Пасаж Пащенка-Тряпкіна",
+      "category": "будинок",
+      "location": "м. Харків, Соборний узвіз / майдан Конституції (втрачена споруда)",
+      "description": "test",
+      "image": "pics/пасаж_пащенка_тряпкіна.jpg",
+      "coordinates": [
+        49.990896,
+        36.228776
+      ],
+      "markerColor": "#c44040",
+      "activeMode": "custom",
+      "activeColor": "#000000",
+      "activeScale": 1.17
+    }
+  ],
+  "mapBounds": {
+    "south": 49.978148,
+    "west": 36.202779,
+    "north": 50.005697,
+    "east": 36.261654
+  }
+}

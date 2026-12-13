@@ -1,0 +1,9 @@
+build_exe.bat
+.venv/
+MaidanMap-Boudaries.spec
+*.spec
+build/
+__pycache__/
+dist/
+build/
+.git/
