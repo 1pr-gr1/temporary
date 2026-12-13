@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f6f7f8">
+    <title>Історія Майдану Конституції — Харків</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="style.css?v=20261212">
+</head>
+<body>
+    <header class="top-bar noselect"  id="top-bar">
+        <button class="collapse" type="button" id="collapse" aria-label="Згорнути верхню панель" aria-expanded="true" title="Згорнути верхню панель">
+            <span aria-hidden="true">Ʌ</span>
+        </button>
+        <nav class="top-bar-main" aria-label="Головна навігація">
+            <a class="nav-link active" href="#map" data-page="map" aria-current="page">Мапа</a>
+            <a class="nav-link" href="#about" data-page="about">О сайті</a>
+        </nav>
+        <div class="top-bar-actions">
+            <button class="theme-button" id="theme" type="button" aria-label="Увімкнути темну тему">
+                <span class="theme-icon" aria-hidden="true">◐</span>
+                <span class="theme-label">Світла</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-view map-page" id="map-page" aria-label="Інтерактивна мапа Майдану Конституції">
+            <div class="map-shell">
+                <div id="map" role="application" aria-label="Мапа з історичними місцями Майдану Конституції"></div>
+                <p class="map-data-status" id="map-data-status" role="alert" hidden></p>
+                <div class="map-actions">
+                    <button class="map-action-button" id="reset-map" type="button" aria-label="Повернутися до площі" title="Повернутися до площі"><span aria-hidden="true">⌖</span></button>
+                </div>
+                <aside class="place-card" id="place-card" aria-live="polite" hidden>
+                    <button class="card-close" id="close-place-card" type="button" aria-label="Закрити картку" title="Закрити картку">×</button>
+                    <div class="card-image">
+                        <img class="place-image" id="place-image" alt="" hidden>
+                        <div class="image-placeholder" id="image-placeholder" role="img" aria-label="Зображення буде додано">
+                            <span class="image-placeholder-icon" aria-hidden="true">▧</span>
+                            <span class="image-placeholder-label">ФОТО БУДІВЛІ</span>
+                            <span class="image-placeholder-caption">Зображення буде додано</span>
+                        </div>
+                        <div class="card-navigation" role="group" aria-label="Переміщення між точками">
+                            <button class="card-navigation-button" id="previous-place" type="button" aria-label="Попередня точка" title="Попередня точка" disabled><span aria-hidden="true">‹</span></button>
+                            <button class="card-navigation-button" id="next-place" type="button" aria-label="Наступна точка" title="Наступна точка" disabled><span aria-hidden="true">›</span></button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-kicker"><span class="card-number" id="place-number">01</span><span id="place-category">ІСТОРИЧНА БУДІВЛЯ</span></div>
+                        <h2 id="place-title">Оберіть місце на мапі</h2>
+                        <p class="place-description" id="place-description">Натисніть на будь-яку позначку, щоб відкрити історію будівлі.</p>
+                        <div class="card-divider"></div>
+                        <div class="card-location"><span aria-hidden="true">⌖</span><span id="place-location">Майдан Конституції, Харків</span></div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <section class="page-view about-page" id="about-page" aria-labelledby="about-title" hidden>
+            <div class="about-content">
+                <div class="eyebrow"><span class="eyebrow-dot"></span> ХАРКІВ · ПРО ПРОЄКТ</div>
+                <h1 id="about-title">О сайті</h1>
+                <section class="info-sections" aria-label="Інформація про сайт">
+                    <article class="info-section" id="sources">
+                        <span class="section-index">01 / ДОВІДКА</span>
+                        <h2>Джерела</h2>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur vitae sapien at metus feugiat commodo. Інформацію буде додано.</p>
+                    </article>
+                    <article class="info-section" id="authors">
+                        <span class="section-index">02 / ПРО ПРОЄКТ</span>
+                        <h2>Автори</h2>
+                        <p>Масальцев Костянтин</p>
+                        <p>Фаст Емілія</p>
+                    </article>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <dialog class="editor-dialog" id="point-editor" aria-labelledby="editor-title">
+        <div class="editor-header">
+            <div>
+                <p class="editor-eyebrow">РЕДАКТОР</p>
+                <h2 id="editor-title">Додати точку</h2>
+            </div>
+            <div class="editor-header-actions">
+                <button class="editor-secondary-button" id="new-place-button" type="button">Нова точка</button>
+                <button class="editor-close" id="close-editor" type="button" aria-label="Закрити редактор">×</button>
+            </div>
+        </div>
+        <form id="point-form">
+            <label class="editor-field">
+                Назва будівлі
+                <input id="editor-name" name="name" type="text" maxlength="100" required>
+            </label>
+            <label class="editor-field">
+                Категорія
+                <input id="editor-category" name="category" type="text" maxlength="60" required>
+            </label>
+            <label class="editor-field">
+                Колір позначки
+                <input id="editor-marker-color" name="markerColor" type="color" value="#c4583e" required>
+            </label>
+            <label class="editor-field">
+                Режим кольору активної позначки
+                <select id="editor-marker-active-mode" name="activeMode">
+                    <option value="invert">Інвертувати колір позначки</option>
+                    <option value="custom">Вибрати окремий колір</option>
+                </select>
+            </label>
+            <label class="editor-field" id="editor-marker-active-color-field" hidden>
+                Колір активної позначки
+                <input id="editor-marker-active-color" name="activeColor" type="color" value="#263b45">
+            </label>
+            <label class="editor-field">
+                Збільшення активної позначки
+                <input id="editor-marker-active-scale" name="activeScale" type="number" min="1" max="3" step="0.01" value="1.17" required>
+            </label>
+            <label class="editor-field">
+                Адреса
+                <input id="editor-location" name="location" type="text" maxlength="120" required>
+            </label>
+            <label class="editor-field">
+                Опис
+                <textarea id="editor-description" name="description" rows="4" maxlength="1000" required></textarea>
+            </label>
+            <label class="editor-field">
+                Шлях до зображення
+                <input id="editor-image" name="image" type="text" maxlength="2000" placeholder="images/building.jpg або https://...">
+            </label>
+            <div class="editor-coordinate-fields">
+                <label class="editor-field">
+                    Широта
+                    <input id="editor-latitude" name="latitude" type="number" min="49.9904" max="49.9960" step="0.000001" required>
+                </label>
+                <label class="editor-field">
+                    Довгота
+                    <input id="editor-longitude" name="longitude" type="number" min="36.2252" max="36.2372" step="0.000001" required>
+                </label>
+            </div>
+            <div class="editor-coordinate-row">
+                <button class="editor-secondary-button" id="pick-location" type="button">Вибрати місце на мапі</button>
+                <span id="coordinate-value">Місце ще не вибрано</span>
+            </div>
+            <p class="editor-status" id="editor-status" role="status" aria-live="polite"></p>
+            <button class="editor-submit" id="editor-submit" type="submit">Додати точку</button>
+        </form>
+        <details class="settings-disclosure bounds-settings" id="bounds-settings">
+            <summary>Межі мапи</summary>
+            <div class="settings-content">
+                <p>Змініть координати країв або виберіть два кути прямо на мапі. Усі наявні точки мають залишатися всередині.</p>
+                <p id="zoom-range-status" role="status">Діапазон зуму налаштовується за розміром області.</p>
+                <button class="editor-secondary-button" id="pick-map-bounds" type="button">Вибрати межі мапи на мапі</button>
+                <form class="settings-form" id="bounds-form">
+                    <div class="editor-coordinate-fields">
+                        <label class="editor-field">
+                            Південна межа (широта)
+                            <input id="bounds-south" type="number" min="-90" max="90" step="0.000001" required>
+                        </label>
+                        <label class="editor-field">
+                            Західна межа (довгота)
+                            <input id="bounds-west" type="number" min="-180" max="180" step="0.000001" required>
+                        </label>
+                        <label class="editor-field">
+                            Північна межа (широта)
+                            <input id="bounds-north" type="number" min="-90" max="90" step="0.000001" required>
+                        </label>
+                        <label class="editor-field">
+                            Східна межа (довгота)
+                            <input id="bounds-east" type="number" min="-180" max="180" step="0.000001" required>
+                        </label>
+                    </div>
+                    <p class="editor-status" id="bounds-status" role="status" aria-live="polite"></p>
+                    <div class="bounds-actions">
+                        <button class="editor-submit" type="submit">Зберегти межі</button>
+                        <button class="editor-secondary-button" id="bounds-reset" type="button">Скасувати зміни</button>
+                    </div>
+                </form>
+            </div>
+        </details>
+        <section class="saved-places" aria-labelledby="saved-places-title">
+            <h3 id="saved-places-title">Додані точки</h3>
+            <ul id="custom-place-list"></ul>
+        </section>
+    </dialog>
+    <div class="pick-mode-hint" id="pick-mode-hint" hidden>
+        <span id="pick-hint-message">Натисніть на мапу, щоб поставити точку</span>
+        <button id="cancel-pick" type="button">Скасувати</button>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="main.js?v=20261212-6"></script>
+</body>
+</html>
